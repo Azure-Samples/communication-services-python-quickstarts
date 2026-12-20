@@ -1,3 +1,4 @@
+import sys
 from azure.communication.email import EmailClient
 
 connection_string = "<ACS_CONNECTION_STRING>"
@@ -44,3 +45,4 @@ try:
     
 except Exception as ex:
     print(ex)
+    sys.exit(1)

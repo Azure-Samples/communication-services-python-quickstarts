@@ -1,4 +1,5 @@
 import base64
+import sys
 from azure.communication.email import EmailClient
 
 with open("./inline-attachment.jpg", "rb") as file:
@@ -61,3 +62,4 @@ try:
 
 except Exception as ex:
     print(ex)
+    sys.exit(1)
