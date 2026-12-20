@@ -23,10 +23,13 @@ try:
     client = EmailClient.from_connection_string(connection_string)
     poller = client.begin_send(message);
 
-    # Pauses operation and saves state that can be used later to resume operation
+    # Save the operation's state as a continuation token. This does not pause
+    # anything: the service keeps sending the email, and `poller` keeps polling
+    # its status in a background thread. Another process can store the token
+    # and use it later to resume tracking the same operation.
     token = poller.continuation_token()
 
-    # Additional processing can be done here between pausing and resuming the operation
+    # Additional processing can be done here before resuming the operation
 
     new_client = EmailClient.from_connection_string(connection_string);
     new_poller = new_client.begin_send(message, continuation_token=token);
